@@ -1,0 +1,29 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/08/20/leetcode-kids-with-greatest-number-of/
+title: LeetCode - 擁有最多糖果的小孩
+topic: Algorithms
+---
+{% raw %}
+<p>程式碼</p>
+<pre><code>class Solution {
+    public List&lt;Boolean&gt; kidsWithCandies(int[] candies, int extraCandies) {
+        int max = max(candies);
+        List&lt;Boolean&gt; result = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; candies.length; i++) {
+            result.add(candies[i] + extraCandies &gt;= max);
+        }
+        return result;
+    }
+    private int max(int[] candies) {
+        int max = 0;
+        for ( int i = 0; i &lt; candies.length; i++ ) {
+            if (max &lt; candies[i]) {
+                max = candies[i];
+            }
+        }
+        return max;
+    }
+}</code></pre>
+{% endraw %}

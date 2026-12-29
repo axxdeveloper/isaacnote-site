@@ -1,0 +1,37 @@
+---
+lang: en
+layout: post
+pair: /2020/04/28/microservice-patterns-managing_28-zh/
+title: Microservice Patterns - Managing transactions with sagas - 4.3 Handling the lack of isolation
+topic: Architecture
+---
+{% raw %}
+<p>Microservices Patterns · Chris Richardson<br>
+The isolation property of ACID transactions ensures that the outcome of executing multiple transactions concurrently is the same as if they were executed in some serial order<br>
+Isolation makes it a lot easier to write business logic that executes concurrently<br>
+The challenge with using sagas is that they lack the isolation property of ACID transactions.<br>
+Problem<br>
+other sagas can change the data accessed by the saga while it's executing<br>
+other sagas can read its data before the saga has completed its updates, and consequently can be exposed to inconsistent data<br>
+saga to be ACD:<br>
+Atomicity—The saga implementation ensures that all transactions are executed or all changes are undone.<br>
+Consistency—Referential integrity within a service is handled by local databases. Referential integrity across services is handled by the services.<br>
+Durability—Handled by local databases.<br>
+Strategy to deal with the lack of isolation:  countermeasures<br>
+Overview of anomalies<br>
+Lost updates: Update a data and another Saga override the same data right away<br>
+Dirty reads: Read a data while another Saga update that data but not completed<br>
+Fuzzy/nonrepeatable reads: Different step of Saga read same data get different result because other saga has made update<br>
+Countermeasures for handling the lack of isolation<br>
+Semantic lock: application level lock<br>
+Commutative updates: Design update operations to be executable in any order<br>
+Pessimistic view: Reorder of saga steps to minimize business risk due to dirty read<br>
+Reread value: Reread data to verify it's unchanged before overwriting it<br>
+Version file: Record the update to a record so that they can be reordered. Ex. record the operations as they arrive and then execute them in the correct order<br>
+By value: Use request's business risk to dynamically to select the concurrency mechanism. Ex. transfer money, use distributed transaction. Simple status update, use Sagas.<br>
+THE STRUCTURE OF A SAGA<br>
+a saga consists of three types of transactions (One complete flow may have every kinds of transactions):<br>
+Compensatable transactions:  can potentially be rolled back. Ex. Delete a created Order<br>
+Pivot transaction:  The go/no-go point in a saga. Ex. verify before proceed, go or no-go after verify.<br>
+Retriable transactions: Follow pivot transaction but guarantee to succeed. Ex. Can retry when fail.</p>
+{% endraw %}

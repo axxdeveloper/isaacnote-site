@@ -1,0 +1,55 @@
+---
+lang: en
+layout: post
+pair: /2021/01/11/kafka-client-java-example-zh/
+title: Kafka Client Java Example
+topic: Kafka
+---
+{% raw %}
+<p>Create topic by Java</p>
+<pre><code>private static void createTopicIfNotExist(Properties kafkaProps, String topic) throws InterruptedException, ExecutionException, TimeoutException {
+    AdminClient adminClient = AdminClient.create(kafkaProps);
+    NewTopic newTopic = new NewTopic(topic, 1, /* replicationFactor */ (short)1);
+    if ( adminClient.listTopics().names().get(10, TimeUnit.SECONDS).contains(topic) ) {
+        System.out.println("Topic " + topic + " already exist");
+        return;
+    }
+    System.out.println("Topic " + topic + " doesn't exist, create it");
+    List&lt;NewTopic&gt; newTopics = new ArrayList&lt;&gt;();
+    newTopics.add(newTopic);
+    adminClient.createTopics(newTopics).all().get(10, TimeUnit.SECONDS);
+    adminClient.close();
+}</code></pre>
+<p>Properties for Producer and Consumer</p>
+<pre><code>private static Properties kafkaProps(String url) {
+    Properties properties = new Properties();
+    properties.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, url);
+    properties.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
+    properties.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG, StringSerializer.class.getName());
+    properties.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+    properties.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
+    properties.put(ConsumerConfig.GROUP_ID_CONFIG, "TestGroup");
+    return properties;
+}</code></pre>
+<p>Produce message by Java</p>
+<pre><code>try (KafkaProducer&lt;String, String&gt; producer = new KafkaProducer&lt;String, String&gt;(kafkaProps)) {
+    ProducerRecord&lt;String, String&gt; record = new ProducerRecord&lt;&gt;(topic, "mykey", "myval" + count);
+    System.out.println("offset:" + producer.send(record).get(10, TimeUnit.SECONDS).offset());
+} catch (Throwable ex) {
+    ex.printStackTrace();
+}</code></pre>
+<p>Consume message by Java</p>
+<pre><code>try (KafkaConsumer&lt;String, String&gt; consumer = new KafkaConsumer&lt;String, String&gt;(kafkaProps)) {
+    consumer.subscribe(Arrays.asList(topic));
+    ConsumerRecords&lt;String, String&gt; records = null;
+    while (true) {
+        records = consumer.poll(Duration.ofSeconds(10));
+        if (records.count() &gt; 0) {
+            IntStream.range(0, records.count()).forEach(i -&gt; receiveCnt.countDown());
+            System.out.println("receive:" + records.count() + " messages");
+        }
+    }
+} catch (Throwable ex) {
+    ex.printStackTrace();
+}</code></pre>
+{% endraw %}

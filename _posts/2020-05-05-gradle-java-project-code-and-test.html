@@ -1,0 +1,73 @@
+---
+lang: en
+layout: post
+pair: /2020/05/05/gradle-java-project-code-and-test-zh/
+title: Gradle java project - code and test
+topic: Gradle
+---
+{% raw %}
+<p>source code<br>
+Hello.java</p>
+<pre><code>package examples;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+public class Hello {
+    public String hello() throws IOException {
+        InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("hello.txt");
+        BufferedReader reader = new BufferedReader(new InputStreamReader(in));
+        StringBuilder s = new StringBuilder();
+        String line;
+        while ((line = reader.readLine()) != null) {
+            System.out.println(line);
+            s.append(line);
+        }
+        return s.toString();
+    }
+}</code></pre>
+<p>prepare build.gradle and apply java plugin</p>
+<pre><code>apply plugin: 'java'</code></pre>
+<p>compile java</p>
+<pre><code>$ gradle compileJava</code></pre>
+<p>BUILD SUCCESSFUL in 620ms</p>
+<pre><code>1 actionable task: 1 executed</code></pre>
+<p>Clean classes</p>
+<pre><code>$ gradle clean</code></pre>
+<p>BUILD SUCCESSFUL in 564ms</p>
+<pre><code>1 actionable task: 1 executed</code></pre>
+<p>Build code and run test<br>
+Add junit dependency</p>
+<pre><code>apply plugin: 'java'
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testCompile 'junit:junit:4.12'
+}</code></pre>
+<p>Add test code</p>
+<pre><code>package examples;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import org.junit.Assert;
+import org.junit.Test;
+public class HelloTest {
+    @Test
+    public void hello() throws IOException, URISyntaxException {
+        Hello h = new Hello();
+        String hello = h.hello();
+        String hellotest = new String(Files.readAllBytes(Paths.get(Thread.currentThread().getContextClassLoader().getResource("hellotest.txt").toURI())));
+        Assert.assertEquals(hellotest, hello);
+    }
+}</code></pre>
+<p>Compile and Test</p>
+<pre><code>$ gradle build</code></pre>
+<p>Deprecated Gradle features were used in this build, making it incompatible with Gradle 7.0.</p>
+<pre><code>Use '--warning-mode all' to show the individual deprecation warnings.</code></pre>
+<p>BUILD SUCCESSFUL in 1s</p>
+<pre><code>6 actionable tasks: 6 executed</code></pre>
+<p>Test Report<br>
+Open in browser: build/reports/tests/test/index.html</p>
+{% endraw %}

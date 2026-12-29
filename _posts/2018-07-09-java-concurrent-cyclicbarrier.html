@@ -1,0 +1,40 @@
+---
+lang: zh-Hant
+layout: post
+title: Java Concurrent CyclicBarrier
+topic: Java
+---
+{% raw %}
+<p>Introduction<br>
+CyclicBarrier 很久沒用都忘了, 來複習一下..<br>
+Description<br>
+簡單說就是很多個 thread 去作事情, 作完之後就 await.<br>
+CyclicBarrier 等作完的 thread 達到指定的個數後, await 就結束.<br>
+Code</p>
+<pre><code>public class CyclicBarrierMain {
+    public static void main(String[] params) throws InterruptedException {
+        int runner = 5;
+        CountDownLatch finished = new CountDownLatch(runner);
+        CyclicBarrier b = new CyclicBarrier(runner, () -&gt; {
+            System.out.println("barrier done");
+        });
+        IntStream.range(0,runner).forEach(idx -&gt; {
+            new Thread() {
+                @Override
+                public void run() {
+                    try {
+                        System.out.println("wait " + idx);
+                        b.await();
+                        System.out.println("count down " + idx);
+                        finished.countDown();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
+            }.start();
+        });
+        finished.await();
+        System.out.println("all done");
+    }
+}</code></pre>
+{% endraw %}

@@ -1,0 +1,98 @@
+---
+lang: en
+layout: post
+pair: /2020/07/16/inquirer-mark-todo-item-done-zh/
+title: inquirer - mark todo item done
+topic: TypeScript
+---
+{% raw %}
+<pre><code>By 'checkbox' type can choose items</code></pre>
+<p>Code</p>
+<pre><code>import * as inquirer from "inquirer"
+// Object.values(Commands) will become [List, Quit, 1, 2] without specifying string value
+enum Commands {
+    Add = "Add",
+    Done = "Done",
+    Quit = "Quit"
+}
+let todo: Array&lt;Task&gt; = []</code></pre>
+<p>promptList()</p>
+<pre><code>class Task {
+    done: boolean = false;
+    constructor(public name:string) {
+    }
+    markDone() {
+        this.done = true
+    }
+    toString = ():string =&gt; {
+        return this.name + "=&gt;" + (this.done ? "done" : "not done")
+    }
+}
+function listTodo() {
+    todo.forEach(item =&gt; {
+        console.log(`${item}`)
+    })
+}
+function promptDone() {
+    inquirer.prompt({
+        type: "checkbox",
+        name: "check",
+        message: "Mark done:",
+        choices: todo.map(item =&gt; ({
+            name: item.name,
+            value: item.name,
+            checked: item.done
+        }))
+    }).then(answers =&gt; {
+        console.log(answers)
+        let checkedItems = answers['check'] as string[]
+        if (answers['check'] != "") {
+            todo.forEach(item =&gt; item.done = false)
+            todo.forEach(item =&gt; {
+                checkedItems.forEach(checkedItem =&gt; {
+                    if (item.name == checkedItem) {
+                        item.done = true
+                    }
+                })
+            })
+        }
+        promptList();
+    })
+}
+function promptAdd() {
+    inquirer.prompt({
+        type: "input",
+        name: "add",
+        message: "Input TODO:",
+    }).then(answers =&gt; {
+        if (answers['add'] != "") {
+            todo.push(new Task(answers['add']))
+        }
+        promptList();
+    })
+}
+function promptList() {
+    console.clear();
+    listTodo();
+    inquirer.prompt({
+        type: "list",
+        name: "command",
+        message: "Choose option",
+        choices: Object.values(Commands)
+    }).then(answers =&gt; {
+        switch (answers["command"]) {
+            case Commands.Add:
+                promptAdd();
+                break;
+            case Commands.Done:
+                promptDone();
+                break;
+            case Commands.Quit:
+                console.log("Select Quit")
+                break;
+            default:
+                console.log("Missing " + answers["command"])
+        }
+    })
+}</code></pre>
+{% endraw %}

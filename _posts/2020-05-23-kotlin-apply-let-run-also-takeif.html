@@ -1,0 +1,73 @@
+---
+lang: en
+layout: post
+pair: /2020/05/23/kotlin-apply-let-run-also-takeif-zh/
+title: Kotlin - apply, let, run, also, takeIf
+topic: Kotlin
+---
+{% raw %}
+<p>apply: return current receiver once anonymous function complete</p>
+<pre><code>package examples
+fun main() {
+    plus(1,2).apply {
+        println(this) // 3
+        println(toDouble()) // 3.0
+    }
+}
+fun plus(a: Int, b: Int): Int {
+    return a + b
+}</code></pre>
+<p>let: pass receiver to lambda you provided</p>
+<pre><code>package examples
+fun main() {
+    plus(1,2)?.let { println(it) }
+}
+fun plus(a: Int, b: Int): Int? {
+    return a + b
+}</code></pre>
+<p>run: Pass execution value.</p>
+<pre><code>package examples
+fun main() {
+    val grade = 59
+    grade.run(::isPassed)
+            .run(::comment)
+            .run(::println)
+}
+fun comment(passed:Boolean):String {
+    if (passed) {
+        return "Good job"
+    } else {
+        return "Oh no"
+    }
+}
+fun isPassed(grade: Int): Boolean {
+    return grade &gt;= 60
+}
+also: similar to "let" with more side effect
+package examples
+fun main() {
+    val grade = 59
+    grade.run(::isPassed)
+            .run{comment(this, "QQ")}
+            .also(::println)
+        .also{ println("$it again") }
+}
+fun comment(passed:Boolean, suffix:String):String {
+    if (passed) {
+        return "Good job$suffix"
+    } else {
+        return "Oh no$suffix"
+    }
+}
+fun isPassed(grade: Int): Boolean {
+    return grade &gt;= 60
+}</code></pre>
+<p>takeIf: Provide predicate to decide will run or not</p>
+<pre><code>package examples
+fun main() {
+    60.takeIf { isPassed(it) }?.run { println("Good Job") }
+}
+fun isPassed(grade: Int): Boolean {
+    return grade &gt;= 60
+}</code></pre>
+{% endraw %}

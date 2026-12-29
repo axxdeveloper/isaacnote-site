@@ -1,0 +1,6 @@
+title: Isaac Note
+url: https://isaacnote.com
+baseurl: ""
+timezone: Asia/Taipei
+permalink: /:year/:month/:day/:title/
+exclude: [README.md]

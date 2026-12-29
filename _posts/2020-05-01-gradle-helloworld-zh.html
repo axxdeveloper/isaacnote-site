@@ -1,0 +1,30 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/05/01/gradle-helloworld/
+title: Gradle Helloworld - 主程式入門
+topic: Gradle
+---
+{% raw %}
+<p>Class</p>
+<pre><code>package examples;
+public class HelloMain {
+    public static void main(String[] params) {
+        System.out.println("Hello world:" + params[0]);
+    }
+}
+build.gradle
+apply plugin:'java'
+apply plugin:'application'
+mainClassName='examples.HelloMain'
+run {
+    args username
+}</code></pre>
+<p>執行</p>
+<pre><code>$ gradle run -Pusername=Demo
+&gt; Task :run</code></pre>
+<p>Hello world:Demo<br>
+BUILD SUCCESSFUL in 721ms</p>
+<pre><code>3 actionable tasks: 1 executed, 2 up-to-date
+$</code></pre>
+{% endraw %}

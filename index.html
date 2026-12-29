@@ -1,0 +1,19 @@
+---
+layout: default
+title: 程式開發筆記
+---
+<section class="intro">
+<div class="meta">DEVELOPER NOTES &nbsp; / &nbsp; 2013 – 2026</div>
+<h1>程式開發筆記<span>.</span></h1>
+<p>從 Python 的迭代器到 Kafka 的消費位移，記錄實作範例與解題過程。</p>
+</section>
+{% assign topics = site.posts | group_by: 'topic' | sort: 'name' %}
+<nav id="notes" aria-label="主題">{% for topic in topics %}<a href="#{{ topic.name }}">{{ topic.name }} <small>{{ topic.size }}</small></a>{% endfor %}</nav>
+{% for topic in topics %}
+<section id="{{ topic.name }}">
+<h2>{{ topic.name }}</h2>
+{% for note in topic.items %}
+<a class="row" href="{{ note.url }}" lang="{{ note.lang }}"><time>{{ note.date | date: "%Y-%m-%d" }}</time><strong>{{ note.title | escape }}</strong><small>{% if note.lang == 'en' %}EN{% else %}繁中{% endif %}</small></a>
+{% endfor %}
+</section>
+{% endfor %}

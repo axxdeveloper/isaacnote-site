@@ -1,0 +1,34 @@
+---
+lang: en
+layout: post
+pair: /2020/07/28/expressjs-servestatic-index-file-zh/
+title: express.js - serveStatic - index file
+topic: Express
+---
+{% raw %}
+<p>specify in the second argument</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Index - lalala&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+This is index page - lalala
+&lt;/body&gt;
+&lt;/html&gt;
+var express = require('express');
+var serveStatic =  require('serve-static');
+var app = express().use(  serveStatic(__dirname + '/public', {'index': ['lalala.html']})  ).listen(3000);
+$curl http://localhost:3000
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Index - lalala&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+This is index page - lalala
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+{% endraw %}

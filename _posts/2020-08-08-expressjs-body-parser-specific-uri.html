@@ -1,0 +1,24 @@
+---
+lang: en
+layout: post
+pair: /2020/08/08/expressjs-body-parser-specific-uri-zh/
+title: express.js - body-parser - specific uri
+topic: Express
+---
+{% raw %}
+<p>code</p>
+<pre><code>var express = require('express');
+var bodyParser = require('body-parser')
+var app = express()
+    .use( '/test', bodyParser.json() ).use(function (req, res) {
+        console.log("body", req.body)
+        console.log("foo", req.body.foo)
+        res.send(req.body)
+    })
+    .listen(3000);</code></pre>
+<p>execute</p>
+<pre><code>$ node app.js</code></pre>
+<p>curl</p>
+<pre><code>$ curl -s  http://127.0.0.1:3000/test/  -H "content-type: application/json" -d   "{\"foo\":123}"
+{"foo":123}</code></pre>
+{% endraw %}

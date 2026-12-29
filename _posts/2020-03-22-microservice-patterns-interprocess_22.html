@@ -1,0 +1,48 @@
+---
+lang: en
+layout: post
+pair: /2020/03/22/microservice-patterns-interprocess_22-zh/
+title: Microservice Patterns - 3.2 Interprocess communication in a microservice architecture - Communicating using the synchronous Remote  procedure invocation pattern
+topic: Architecture
+---
+{% raw %}
+<p>Microservices Patterns · Chris Richardson<br>
+Remote procedure invocation<br>
+A client invokes a service using a synchronous, remote procedure invocation-based protocol, such as REST<br>
+Using REST<br>
+THE REST MATURITY MODEL<br>
+Level 0: No resource concept. Client invoke service by HTTP POST<br>
+Level 1: Support resource concept. Client invoke service by HTTP POST<br>
+Level 2: Support resource concept. Use HTTP verbs to perform actions. GET -&gt; retrieve; POST -&gt; create; PUT -&gt; update.<br>
+Level 3: Support HATEOAS (Hypertext As The Engine Of Application State) principle.  (Hard to imagine it)<br>
+SPECIFYING REST APIS<br>
+must define your APIs using an interface definition language<br>
+The most popular REST IDL is the Open API Specification (Swagger)<br>
+THE CHALLENGE OF FETCHING MULTIPLE RESOURCES IN A SINGLE REQUEST<br>
+allow the client to retrieve related resources when it gets a resource.  Ex.  a client could retrieve an Order and its Consumer using GET /orders/order-id-1345?expand=consumer<br>
+GraphQL  and Netflix Falcor , which are designed to support efficient data fetching<br>
+THE CHALLENGE OF MAPPING OPERATIONS TO HTTP VERBS<br>
+there may be multiple ways to update an order<br>
+Use PUT<br>
+define a sub-resource for updating a particular aspect of a resource<br>
+Ex.  POST /orders/ {orderId}/cancel<br>
+Ex.  POST /orders/{orderId}/ revise<br>
+gPRC<br>
+Using gRPC<br>
+is a binary message-based protocol<br>
+define your gRPC APIs using a Protocol Buffers-based IDL<br>
+forced to take an API-first approach to service design<br>
+As well as supporting simple request/response RPC, gRPC support streaming RPC<br>
+uses Protocol Buffers as the message format<br>
+Handling partial failure using the Circuit breaker pattern<br>
+Pattern: Circuit breaker<br>
+An RPI proxy that immediately rejects invocations for a timeout period after the number of consecutive failures exceeds a specified threshold<br>
+DEVELOPING ROBUST RPI PROXIES<br>
+Network timeouts:  Never block indefinitely and always use timeouts when waiting for a response<br>
+Limiting the number of outstanding requests from a client to a service<br>
+Circuit breaker pattern: if the error rate exceeds some threshold, trip the circuit breaker so that further attempts fail immediately<br>
+Reference Implementation:   Netflix Hystrix<br>
+RECOVERING FROM AN UNAVAILABLE SERVICE<br>
+simply return an error to its client<br>
+returning a fallback value, such as either a default value or a cached response, may make sense</p>
+{% endraw %}

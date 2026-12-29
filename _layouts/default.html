@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'zh-Hant' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} · Isaac Note</title>
+<meta name="description" content="{{ page.title | escape }} · Isaac Note · Software development notes">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body id="top">
+<header><a href="/" class="brand"><span aria-hidden="true">i<span>.</span></span> Isaac Note</a><a href="/#notes">文章索引</a></header>
+<main>{{ content }}</main>
+<footer>Isaac Note &nbsp; / &nbsp; Software development notes <a href="#top">↑ Top</a></footer>
+</body>
+</html>

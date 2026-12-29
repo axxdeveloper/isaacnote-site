@@ -1,0 +1,36 @@
+---
+lang: en
+layout: post
+pair: /2020/07/14/inquirer-simple-list-and-quit-command-zh/
+title: inquirer - simple list and quit command
+topic: TypeScript
+---
+{% raw %}
+<p>Install libraries</p>
+<pre><code>npm install inquirer
+npm install typescript</code></pre>
+<p>List and Quit commands</p>
+<pre><code>import * as inquirer from "inquirer"
+// Object.values(Commands) will become [List, Quit, 1, 2] without specifying string value
+enum Commands {
+    List = "List",
+    Quit = "Quit"
+}
+inquirer.prompt({
+    type: "list",
+    name: "command",
+    message: "Choose option",
+    choices: Object.values(Commands)
+}).then(answers =&gt; {
+    switch (answers["command"]) {
+        case Commands.List:
+            console.log("Select List")
+            break;
+        case Commands.Quit:
+            console.log("Select Quit")
+            break;
+        default:
+            console.log("Missing " + answers["command"])
+    }
+})</code></pre>
+{% endraw %}

@@ -1,0 +1,19 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/08/21/leetcode-easy-contains-duplicate/
+title: LeetCode Easy - 包含重複元素
+topic: Algorithms
+---
+{% raw %}
+<p>程式碼</p>
+<pre><code>class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        Arrays.sort(nums);
+        for ( int i = 0; i &lt; nums.length-1; i++ ) {
+            if (nums[i] == nums[i+1]) return true;
+        }
+        return false;
+    }
+}</code></pre>
+{% endraw %}

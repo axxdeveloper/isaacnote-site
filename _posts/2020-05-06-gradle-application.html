@@ -1,0 +1,92 @@
+---
+lang: en
+layout: post
+pair: /2020/05/06/gradle-application-zh/
+title: Gradle - application
+topic: Gradle
+---
+{% raw %}
+<p>Run No arg main class<br>
+Java</p>
+<pre><code>package examples;
+public class TestMain {
+    public static void main(String[] params) {
+        System.out.println("hello");
+    }
+}
+build.gradle
+apply plugin: 'java'
+apply plugin: 'application'
+mainClassName= 'examples.TestMain'
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testCompile 'junit:junit:4.12'
+}
+Run
+$ gradle run
+&gt; Task :run</code></pre>
+<p>hello<br>
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 7.0.</p>
+<pre><code>Use '--warning-mode all' to show the individual deprecation warnings.</code></pre>
+<p>BUILD SUCCESSFUL in 952ms</p>
+<pre><code>3 actionable tasks: 3 executed</code></pre>
+<p>Run main class with hard code arg<br>
+Java</p>
+<pre><code>package examples;
+public class TestMain {
+    public static void main(String[] params) {
+        System.out.println("hello " + params[0]);
+    }
+}
+build.gradle
+apply plugin: 'java'
+apply plugin: 'application'
+mainClassName= 'examples.TestMain'
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testCompile 'junit:junit:4.12'
+}
+run.args = ['abc']
+Run
+apply plugin: 'java'
+apply plugin: 'application'
+mainClassName= 'examples.TestMain'
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testCompile 'junit:junit:4.12'
+}
+run.args = ['abc']</code></pre>
+<p>Run main class with command line arg<br>
+Java</p>
+<pre><code>package examples;
+public class TestMain {
+    public static void main(String[] params) {
+        System.out.println("hello " + params[0]);
+    }
+}
+build.gradle
+apply plugin: 'java'
+apply plugin: 'application'
+mainClassName= 'examples.TestMain'
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testCompile 'junit:junit:4.12'
+}
+run.args = [project.args] //simply args can work as well
+Run
+$ gradle clean run -Pargs=ABC
+&gt; Task :run</code></pre>
+<p>hello ABC<br>
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 7.0.</p>
+<pre><code>Use '--warning-mode all' to show the individual deprecation warnings.</code></pre>
+<p>BUILD SUCCESSFUL in 760ms</p>
+<pre><code>4 actionable tasks: 4 executed</code></pre>
+{% endraw %}

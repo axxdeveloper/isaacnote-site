@@ -1,0 +1,38 @@
+---
+lang: zh-Hant
+layout: post
+title: 應用 XOR 特性取出相異字元或數字
+topic: Algorithms
+---
+{% raw %}
+<p>XOR 的特性, 相同的值 XOR 會變成 0</p>
+<pre><code>0^0=0
+1^0=1
+0^1=1
+1^1=0
+// code
+int n = 0;
+for (int i = 0; i &lt; 10000; i++) {
+    n ^= i;
+}
+for (int i = 0; i &lt; 10000; i++) {
+    if (i == 999) continue;
+    n ^= i;
+}
+System.out.println(n); // print 999</code></pre>
+<p>應用: 兩個字串只有一個字元不同的時候, 可以用來找出該不同的字元為何.</p>
+<pre><code>
+class Solution {
+    // ex. s = "abc", t="ab", then ch = 'c'
+    public char findTheDifference(String s, String t) {
+        char ch = 0;
+        for (Character c: s.toCharArray()) {
+            ch ^= c;
+        }
+        for (Character c: t.toCharArray()) {
+            ch ^= c;
+        }
+        return ch;
+    }
+}</code></pre>
+{% endraw %}

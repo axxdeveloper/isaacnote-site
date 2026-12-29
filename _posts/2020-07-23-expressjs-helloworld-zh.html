@@ -1,0 +1,43 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/07/23/expressjs-helloworld/
+title: express.js - helloworld 入門
+topic: Express
+---
+{% raw %}
+<p>npm 安裝</p>
+<pre><code>npm install express
+npm install serve-static</code></pre>
+<p>靜態檔案：public/test.html</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Helloworld&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+Helloworld
+&lt;/body&gt;
+&lt;/html&gt;
+app.js
+var express = require('express');
+var serveStatic =  require('serve-static');
+var app = express().use(  serveStatic(__dirname + '/public')  ).listen(3000);</code></pre>
+<p>執行</p>
+<pre><code>node app.js</code></pre>
+<p>瀏覽測試</p>
+<pre><code>$ curl http://localhost:3000/test.html
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   147  100   147    0     0  29400      0 --:--:-- --:--:-- --:--:--  36750&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Helloworld&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+Helloworld
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+{% endraw %}

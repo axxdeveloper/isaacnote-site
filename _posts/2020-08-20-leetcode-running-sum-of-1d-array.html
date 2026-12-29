@@ -1,0 +1,23 @@
+---
+lang: en
+layout: post
+pair: /2020/08/20/leetcode-running-sum-of-1d-array-zh/
+title: leetcode - Running Sum of 1d Array
+topic: Algorithms
+---
+{% raw %}
+<p>Code</p>
+<pre><code>class Solution {
+    public int[] runningSum(int[] nums) {
+        int[] result = new int[nums.length];
+        for (int i = 0; i &lt; nums.length; i++) {
+            if (i == 0) {
+                result[i] = nums[i];
+            } else {
+                result[i] = result[i-1] + nums[i];
+            }
+        }
+        return result;
+    }
+}</code></pre>
+{% endraw %}

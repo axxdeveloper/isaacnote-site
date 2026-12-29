@@ -1,0 +1,14 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/07/28/expressjs-expressstatic-index-file/
+title: express.js - express.static - index 檔案
+topic: Express
+---
+{% raw %}
+<p>使用 express.static</p>
+<pre><code>var express = require('express');
+var app = express()
+            .use(  express.static(__dirname + '/public')  )
+            .listen(3000);</code></pre>
+{% endraw %}

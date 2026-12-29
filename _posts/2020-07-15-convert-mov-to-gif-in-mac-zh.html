@@ -1,0 +1,16 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/07/15/convert-mov-to-gif-in-mac/
+title: 在 Mac 上把 mov 轉成 gif
+topic: Tools
+---
+{% raw %}
+<p>動機<br>
+Mac 螢幕錄影的檔案格式是 .mov（透過 QuickTime 錄製）<br>
+可以用 ffmpeg 轉成 gif 來縮小檔案大小<br>
+安裝 ffmpeg</p>
+<pre><code>brew install ffmpeg</code></pre>
+<p>將 mov 轉成 gif</p>
+<pre><code>ffmpeg -i AM.mov output.gif</code></pre>
+{% endraw %}

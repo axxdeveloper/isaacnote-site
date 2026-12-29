@@ -1,0 +1,27 @@
+---
+lang: zh-Hant
+layout: post
+title: Python 2 · function 參數先排位置再對參數名稱
+topic: Python
+---
+{% raw %}
+<p>如果沒有指定要丟的參數名稱, python 就會照順序排.<br>
+如果順序對不起來就會 error.</p>
+<pre><code>&gt;&gt;&gt; def f(a,b,c):
+ print 'a:', a, 'b:', b, 'c:', c
+&gt;&gt;&gt; f(1,2,3)</code></pre>
+<p>a: 1 b: 2 c: 3</p>
+<pre><code>&gt;&gt;&gt; f(1,c=3,b=2)</code></pre>
+<p>a: 1 b: 2 c: 3</p>
+<pre><code>&gt;&gt;&gt; f(1,2,c=3)</code></pre>
+<p>a: 1 b: 2 c: 3</p>
+<pre><code>&gt;&gt;&gt; f(1,2,b=2) # 第二個參數已經指定了, 所以就不能再指定 b</code></pre>
+<p>Traceback (most recent call last):</p>
+<pre><code>  File "", line 1, in
+    f(1,2,b=2)
+TypeError: f() got multiple values for keyword argument 'b'
+&gt;&gt;&gt; f(c=3,2,a=1)</code></pre>
+<p>SyntaxError: non-keyword arg after keyword arg</p>
+<pre><code>&gt;&gt;&gt; f(a=1,2,3)</code></pre>
+<p>SyntaxError: non-keyword arg after keyword arg</p>
+{% endraw %}

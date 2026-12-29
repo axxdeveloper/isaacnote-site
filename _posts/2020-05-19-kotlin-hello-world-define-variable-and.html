@@ -1,0 +1,45 @@
+---
+lang: en
+layout: post
+pair: /2020/05/19/kotlin-hello-world-define-variable-and-zh/
+title: Kotlin - Hello World, Define variable and const
+topic: Kotlin
+---
+{% raw %}
+<pre><code>Hello.kt
+fun main(args: Array&lt;String&gt;) {
+   println("Hello, world!")
+}</code></pre>
+<p>Define variable</p>
+<pre><code>package examples
+fun main(args: Array&lt;String&gt;) {
+    // variable type declaration
+    var i = 0;
+    var i2: Int = 0
+    println("hello " + ++i + ++i2)
+    // can skip type declaration
+    var s = "string"
+    println("string: " + s)
+    var c : Char = 'a'
+    println("Char" + c)
+    var b = true
+    var d = 0.123
+    var list = listOf("a","b","c")
+    println(list)
+    var set : Set&lt;String&gt; = setOf("d","e", "f", "d")
+    println(set)
+    var map = mapOf("a" to 1, "b" to 2)
+    println(map)
+    // read only =&gt; val
+    val pp = i
+    println(pp)
+}</code></pre>
+<p>Declare const</p>
+<pre><code>package examples
+const val MAX = 100
+fun main() {
+    // const can't be declared within method
+//    const val MAX = 100
+    println(MAX)
+}</code></pre>
+{% endraw %}

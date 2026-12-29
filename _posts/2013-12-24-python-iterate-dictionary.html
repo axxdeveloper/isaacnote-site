@@ -1,0 +1,84 @@
+---
+lang: zh-Hant
+layout: post
+title: 處理正在 iterate 的 dictionary
+topic: Python
+---
+{% raw %}
+<p>今天練習 Python 的時候發現 5.6. Looping Techniques 有個提示</p>
+<pre><code>"To change a sequence you are iterating over while inside the loop (for example to duplicate certain items), it is recommended that you first make a copy. Looping over a sequence does not implicitly make a copy."</code></pre>
+<p>照著文件上的程式輸入</p>
+<pre><code>&gt;&gt;&gt; words = ['a','b','cc']
+&gt;&gt;&gt; for w in words:
+    if len(w)&gt;1:
+        print('insert',w)
+        words.insert(0,w)</code></pre>
+<p>執行之後就出現<br>
+insert cc<br>
+insert cc<br>
+insert cc<br>
+insert cc<br>
+insert cc<br>
+insert cc<br>
+insert cc<br>
+insertTraceback (most recent call last):</p>
+<pre><code>  File "&lt;pyshell#208&gt;", line 3, in &lt;module&gt;
+    print('insert',w)
+  File "C:\Python33\lib\idlelib\PyShell.py", line 1318, in write
+    return self.shell.write(s, self.tags)</code></pre>
+<p>KeyboardInterrupt<br>
+要 Ctrl+C 才能停下來.<br>
+這時候檢查一下哪打錯了, 原來我打<br>
+for w in words:<br>
+但文件上是</p>
+<pre><code>for w in words[:]:</code></pre>
+<p>修正之後果然就正常了.<br>
+原來 words[:] 是 words 的 copy.<br>
+試一下</p>
+<pre><code>&gt;&gt;&gt; words is words</code></pre>
+<p>True</p>
+<pre><code>&gt;&gt;&gt; words is words[:]</code></pre>
+<p>False<br>
+果然沒錯.<br>
+在 Java 也是一樣, 如果要改變正在 iterate 的 list 也會有問題</p>
+<pre><code>package test;
+import java.util.Arrays;
+import java.util.List;
+public class TestIter {
+    public static void main(String[] params) {
+        List words = Arrays.asList("a","b","cc");
+        for (String w: words) {
+            if (w.length() &gt; 1) {
+                System.out.println("insert " + w);
+                words.add(w);
+            }
+        }
+    }
+}</code></pre>
+<p>會報錯<br>
+insert cc</p>
+<pre><code>Exception in thread "main" java.lang.UnsupportedOperationException
+    at java.util.AbstractList.add(Unknown Source)
+    at java.util.AbstractList.add(Unknown Source)
+    at test.TestIter.main(TestIter.java:13)</code></pre>
+<p>要改成</p>
+<pre><code>package test;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+public class TestIter {
+    public static void main(String[] params) {
+        List words = Arrays.asList("a","b","cc");
+        List copyWords = new ArrayList(words);
+        for (String w: words) {
+            if (w.length() &gt; 1) {
+                System.out.println("insert " + w);
+                copyWords.add(0,w);
+            }
+        }
+        System.out.println(words);
+        System.out.println(copyWords);
+    }
+}</code></pre>
+<p>寫了 Python 跟 Java 這兩段程式, 感覺有微妙的差異...</p>
+{% endraw %}

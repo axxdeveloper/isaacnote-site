@@ -1,0 +1,18 @@
+---
+lang: zh-Hant
+layout: post
+title: python compress/decompress file
+topic: Python
+---
+{% raw %}
+<p>Description<br>
+把 d:/nginx-1.4.3 壓縮到 d:/ziptarget/test.zip<br>
+再把 d:/ziptarget/test.zip 解壓縮到 d:/unziptarget/<br>
+Codes (適合 python 3.2 以上)</p>
+<pre><code>import shutil
+unzipfile_folder = 'd:/unziptarget'
+archive_name = 'd:/ziptarget/test'
+root_dir = 'd:/nginx-1.4.3'
+archive_path = shutil.make_archive(archive_name, 'zip', root_dir)</code></pre>
+<p>shutil.unpack_archive(archive_path, unzipfile_folder)</p>
+{% endraw %}

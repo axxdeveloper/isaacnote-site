@@ -1,0 +1,130 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/05/21/kotlin-anonymous-function-and-function/
+title: Kotlin - 匿名函式與函式型別
+topic: Kotlin
+---
+{% raw %}
+<p>匿名函式</p>
+<pre><code>package examples
+fun main() {
+    var f = {
+        println("hello")
+    }() // print hello
+}</code></pre>
+<p>函式型別</p>
+<pre><code>package examples
+fun main() {
+    {
+        println("construstor ")
+    }()
+    var f = {
+        println("hello f1")
+    }
+    val f2: () -&gt; Unit = {
+        println("hello f2")
+    }
+    f()
+    f2()
+}</code></pre>
+<p>隱式回傳<br>
+匿名函式支援回傳最後一行的值</p>
+<pre><code>package examples
+fun main() {
+    var f = { //
+        "implicit return"
+        "ABC" // Print ABC
+    }
+    println(f())
+}</code></pre>
+<p>匿名函式參數</p>
+<pre><code>package examples
+fun main() {
+            // arg types                return type   arg names
+    val f : (String, String, String) -&gt; Int =         {a, b, c -&gt;
+        a.length + b.length + c.length
+    }
+    println(f("aa", "fff", "ee"))
+}</code></pre>
+<p>預設參數名稱：it<br>
+當匿名函式只有一個參數時，"it" 就是預設的參數名稱</p>
+<pre><code>package examples
+fun main() {
+    val f : (String) -&gt; Int = {
+        it.length
+    }
+    println(f("Gss"))
+}</code></pre>
+<p>回傳型別推斷<br>
+不需要指定回傳型別</p>
+<pre><code>package examples
+fun main() {
+    val f = {
+        "hello"
+    }
+    println(f())
+}</code></pre>
+<p>沒有指定回傳型別時，需要提供參數名稱</p>
+<pre><code>package examples
+fun main() {
+    val f = { name:String -&gt;
+        "hello $name"
+    }
+    println(f("FF"))
+}</code></pre>
+<p>函式作為參數</p>
+<pre><code>package examples
+fun main() {
+    println(count("hello", {it == 'l'}))
+}
+fun count(s:String, exclude:(Char) -&gt; Boolean): Int {
+    var result = 0
+    for (c in s) if (!exclude(c)) result++
+    return result
+}</code></pre>
+<p>Lambda 參數應該移到括號外面（IntelliJ 建議）<br>
+（當函式是最後一個參數時）</p>
+<pre><code>package examples
+fun main() {
+    println(count("hello") {it == 'l'})
+}
+fun count(s:String, exclude:(Char) -&gt; Boolean): Int {
+    var result = 0
+    for (c in s) if (!exclude(c)) result++
+    return result
+}</code></pre>
+<p>函式 Inlining<br>
+Inlining 可以避免 JVM 為 lambda 建立物件實例和進行變數記憶體配置。</p>
+<pre><code>package examples
+fun main() {
+    println(count("hello") {it == 'l'})
+}
+inline fun count(s:String, exclude:(Char) -&gt; Boolean): Int {
+    var result = 0
+    for (c in s) if (!exclude(c)) result++
+    return result
+}</code></pre>
+<p>函式參考<br>
+使用 "::" 來參考一個函式</p>
+<pre><code>package examples
+fun main() {
+    run(::printHello)
+}
+fun run(f: () -&gt; Unit) {
+    f()
+}
+fun printHello() {
+    println("hello")
+}</code></pre>
+<p>回傳函式型別</p>
+<pre><code>package examples
+fun main() {
+    create()("john")
+}
+fun create(): (String) -&gt; Unit {
+    return {
+        println("hello $it")
+    }
+}</code></pre>
+{% endraw %}

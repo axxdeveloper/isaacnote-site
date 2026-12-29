@@ -1,0 +1,23 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/08/20/leetcode-running-sum-of-1d-array/
+title: LeetCode - 一維陣列的累加和
+topic: Algorithms
+---
+{% raw %}
+<p>程式碼</p>
+<pre><code>class Solution {
+    public int[] runningSum(int[] nums) {
+        int[] result = new int[nums.length];
+        for (int i = 0; i &lt; nums.length; i++) {
+            if (i == 0) {
+                result[i] = nums[i];
+            } else {
+                result[i] = result[i-1] + nums[i];
+            }
+        }
+        return result;
+    }
+}</code></pre>
+{% endraw %}

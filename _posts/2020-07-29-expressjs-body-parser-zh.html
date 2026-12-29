@@ -1,0 +1,22 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/07/29/expressjs-body-parser/
+title: express.js - body-parser 解析請求內容
+topic: Express
+---
+{% raw %}
+<pre><code>npm install body-parser</code></pre>
+<p>程式碼</p>
+<pre><code>var express = require('express');
+var bodyParser = require('body-parser')
+var app = express()
+    .use( bodyParser.json() ).use(function (req, res) {
+        console.log("body", req.body)
+        console.log("foo", req.body.foo)
+        res.send(req.body)
+    })
+    .listen(3000);
+$ curl -s  http://127.0.0.1:3000/  -H "content-type: application/json" -d  "{\"foo\":123}"
+{"foo":123}</code></pre>
+{% endraw %}

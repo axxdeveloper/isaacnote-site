@@ -1,0 +1,29 @@
+---
+lang: en
+layout: post
+pair: /2020/05/19/kotlin-when-zh/
+title: kotlin - when
+topic: Kotlin
+---
+{% raw %}
+<p>When</p>
+<pre><code>package examples
+fun main() {
+    var name = "John"
+    val greet = when(name) {
+        "John" -&gt; "Hello John"
+        else -&gt; "Unknown"
+    }
+    println(greet)
+}</code></pre>
+<p>When + if else</p>
+<pre><code>package examples
+fun main() {
+    val i = 50
+    val s = when(i) {
+        in 0..50 -&gt; "0-50"
+        in 51..100 -&gt; "51-100"
+        else -&gt; if (i in 101..150) "101-150" else "Out Of Range"
+    }
+}</code></pre>
+{% endraw %}

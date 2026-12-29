@@ -1,0 +1,55 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/07/16/use-input-type-in-inquirer-can-support/
+title: Inquirer - 新增項目到列表
+topic: TypeScript
+---
+{% raw %}
+<p>使用 Inquirer 的 "input" type 可以讓使用者輸入資訊<br>
+程式碼</p>
+<pre><code>import * as inquirer from "inquirer"
+// Object.values(Commands) will become [List, Quit, 1, 2] without specifying string value
+enum Commands {
+    AddTodo = "AddTodo",
+    Quit = "Quit"
+}</code></pre>
+<p>promptList()</p>
+<pre><code>var todo: Array&lt;string&gt; = []
+function listTodo() {
+    console.log(todo)
+}
+function promptAdd() {
+    inquirer.prompt({
+        type: "input",
+        name: "add",
+        message: "Input TODO:",
+    }).then(answers =&gt; {
+        if (answers['add'] != "") {
+            todo.push(answers['add'])
+        }
+        promptList();
+    })
+}
+function promptList() {
+    console.clear();
+    listTodo();
+    inquirer.prompt({
+        type: "list",
+        name: "command",
+        message: "Choose option",
+        choices: Object.values(Commands)
+    }).then(answers =&gt; {
+        switch (answers["command"]) {
+            case Commands.AddTodo:
+                promptAdd();
+                break;
+            case Commands.Quit:
+                console.log("Select Quit")
+                break;
+            default:
+                console.log("Missing " + answers["command"])
+        }
+    })
+}</code></pre>
+{% endraw %}

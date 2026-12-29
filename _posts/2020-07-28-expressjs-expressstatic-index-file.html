@@ -1,0 +1,14 @@
+---
+lang: en
+layout: post
+pair: /2020/07/28/expressjs-expressstatic-index-file-zh/
+title: express.js - express.static - index file
+topic: Express
+---
+{% raw %}
+<p>use express.static</p>
+<pre><code>var express = require('express');
+var app = express()
+            .use(  express.static(__dirname + '/public')  )
+            .listen(3000);</code></pre>
+{% endraw %}

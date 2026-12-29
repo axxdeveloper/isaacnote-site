@@ -1,0 +1,22 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/08/20/leetcode-shuffle-array/
+title: LeetCode - 洗牌陣列
+topic: Algorithms
+---
+{% raw %}
+<p>程式碼</p>
+<pre><code>class Solution {
+    public int[] shuffle(int[] nums, int n) {
+        int[] result = new int[nums.length];
+        int currentIdx = 0;
+        for (int i = 0; i &lt; n; i++) {
+            result[currentIdx] = nums[i];
+            result[currentIdx+1] = nums[i+n];
+            currentIdx += 2;
+        }
+        return result;
+    }
+}</code></pre>
+{% endraw %}

@@ -1,0 +1,41 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/08/21/leetcode-medium-lru-cache/
+title: LeetCode 中等題 - LRU Cache
+topic: Algorithms
+---
+{% raw %}
+<p>程式碼<br>
+自己實作 LinkedList 會更好，這邊直接用 JDK 的 LinkedList</p>
+<pre><code>class LRUCache {
+    private LinkedList&lt;Integer&gt; list = new LinkedList&lt;&gt;();
+    private Map&lt;Integer, Integer&gt; map = new HashMap&lt;&gt;();
+    private final int cap;
+    public LRUCache(int capacity) {
+        this.cap = capacity;
+    }
+    public int get(int key) {
+        Integer result = map.get(key);
+        if (result == null) {
+            return -1;
+        } else {
+            list.remove(Integer.valueOf(key));
+            list.addFirst(key);
+        }
+        return result;
+    }
+    public void put(int key, int value) {
+        Integer result = map.get(key);
+        if (result != null) {
+            list.remove(Integer.valueOf(key));
+        } else {
+            if (map.size() == cap) {
+                map.remove(list.removeLast());
+            }
+        }
+        list.addFirst(key);
+        map.put(key, value);
+     }
+}</code></pre>
+{% endraw %}

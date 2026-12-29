@@ -1,0 +1,92 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/05/06/gradle-application/
+title: Gradle - Application 入門
+topic: Gradle
+---
+{% raw %}
+<p>執行沒有參數的 main class<br>
+Java</p>
+<pre><code>package examples;
+public class TestMain {
+    public static void main(String[] params) {
+        System.out.println("hello");
+    }
+}
+build.gradle
+apply plugin: 'java'
+apply plugin: 'application'
+mainClassName= 'examples.TestMain'
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testCompile 'junit:junit:4.12'
+}</code></pre>
+<p>執行</p>
+<pre><code>$ gradle run
+&gt; Task :run</code></pre>
+<p>hello<br>
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 7.0.</p>
+<pre><code>Use '--warning-mode all' to show the individual deprecation warnings.</code></pre>
+<p>BUILD SUCCESSFUL in 952ms</p>
+<pre><code>3 actionable tasks: 3 executed</code></pre>
+<p>執行帶有寫死參數的 main class<br>
+Java</p>
+<pre><code>package examples;
+public class TestMain {
+    public static void main(String[] params) {
+        System.out.println("hello " + params[0]);
+    }
+}
+build.gradle
+apply plugin: 'java'
+apply plugin: 'application'
+mainClassName= 'examples.TestMain'
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testCompile 'junit:junit:4.12'
+}
+run.args = ['abc']</code></pre>
+<p>執行</p>
+<pre><code>apply plugin: 'java'
+apply plugin: 'application'
+mainClassName= 'examples.TestMain'
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testCompile 'junit:junit:4.12'
+}
+run.args = ['abc']</code></pre>
+<p>執行帶有命令列參數的 main class<br>
+Java</p>
+<pre><code>package examples;
+public class TestMain {
+    public static void main(String[] params) {
+        System.out.println("hello " + params[0]);
+    }
+}
+build.gradle
+apply plugin: 'java'
+apply plugin: 'application'
+mainClassName= 'examples.TestMain'
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testCompile 'junit:junit:4.12'
+}
+run.args = [project.args] //simply args can work as well</code></pre>
+<p>執行</p>
+<pre><code>$ gradle clean run -Pargs=ABC
+&gt; Task :run</code></pre>
+<p>hello ABC<br>
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 7.0.</p>
+<pre><code>Use '--warning-mode all' to show the individual deprecation warnings.</code></pre>
+<p>BUILD SUCCESSFUL in 760ms</p>
+<pre><code>4 actionable tasks: 4 executed</code></pre>
+{% endraw %}

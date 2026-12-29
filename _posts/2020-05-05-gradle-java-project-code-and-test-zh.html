@@ -1,0 +1,73 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/05/05/gradle-java-project-code-and-test/
+title: Gradle Java 專案 - 程式碼與測試
+topic: Gradle
+---
+{% raw %}
+<p>原始碼<br>
+Hello.java</p>
+<pre><code>package examples;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+public class Hello {
+    public String hello() throws IOException {
+        InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("hello.txt");
+        BufferedReader reader = new BufferedReader(new InputStreamReader(in));
+        StringBuilder s = new StringBuilder();
+        String line;
+        while ((line = reader.readLine()) != null) {
+            System.out.println(line);
+            s.append(line);
+        }
+        return s.toString();
+    }
+}</code></pre>
+<p>準備 build.gradle 並套用 java plugin</p>
+<pre><code>apply plugin: 'java'</code></pre>
+<p>編譯 Java</p>
+<pre><code>$ gradle compileJava</code></pre>
+<p>BUILD SUCCESSFUL in 620ms</p>
+<pre><code>1 actionable task: 1 executed</code></pre>
+<p>清除 class 檔案</p>
+<pre><code>$ gradle clean</code></pre>
+<p>BUILD SUCCESSFUL in 564ms</p>
+<pre><code>1 actionable task: 1 executed</code></pre>
+<p>建置程式碼並執行測試<br>
+加入 junit 依賴</p>
+<pre><code>apply plugin: 'java'
+repositories {
+    mavenCentral()
+}
+dependencies {
+    testCompile 'junit:junit:4.12'
+}</code></pre>
+<p>加入測試程式碼</p>
+<pre><code>package examples;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import org.junit.Assert;
+import org.junit.Test;
+public class HelloTest {
+    @Test
+    public void hello() throws IOException, URISyntaxException {
+        Hello h = new Hello();
+        String hello = h.hello();
+        String hellotest = new String(Files.readAllBytes(Paths.get(Thread.currentThread().getContextClassLoader().getResource("hellotest.txt").toURI())));
+        Assert.assertEquals(hellotest, hello);
+    }
+}</code></pre>
+<p>編譯與測試</p>
+<pre><code>$ gradle build</code></pre>
+<p>Deprecated Gradle features were used in this build, making it incompatible with Gradle 7.0.</p>
+<pre><code>Use '--warning-mode all' to show the individual deprecation warnings.</code></pre>
+<p>BUILD SUCCESSFUL in 1s</p>
+<pre><code>6 actionable tasks: 6 executed</code></pre>
+<p>測試報告<br>
+用瀏覽器開啟：build/reports/tests/test/index.html</p>
+{% endraw %}

@@ -1,0 +1,54 @@
+---
+lang: en
+layout: post
+pair: /2020/04/20/microservice-patterns-managing-zh/
+title: Microservice Patterns - Managing transactions with sagas - 4.2 Coordinating sagas
+topic: Architecture
+---
+{% raw %}
+<p>Microservices Patterns · Chris Richardson<br>
+Sagas process<br>
+Saga init by system command<br>
+Coordination logic select and tell the first Saga participant to execute local transaction<br>
+After finish, Saga's sequencing coordination select and invoke next Saga participant<br>
+Continue until all steps executed<br>
+If any local transaction fail, Saga must execute the compensating transaction in reverse order.<br>
+Ways to construct Saga's Coordination logic<br>
+Choreography - Distribute decision making and sequence among the Saga participants. Primary communicate by exchanging events.<br>
+Orchestration - Centralize coordination logic in a Saga Orchestration class. Saga orchestrator send command to Saga participants to tell them which operation to perform.<br>
+Choreography-based sagas<br>
+saga participants subscribe to each other's events and respond accordingly<br>
+IMPLEMENTING THE CREATE ORDER SAGA USING CHOREOGRAPHY<br>
+Each participant updates its database and publishes an event that triggers the next participant<br>
+RELIABLE EVENT-BASED COMMUNICATION<br>
+Need consider following items when implementing choreography-based sagas:<br>
+Ensure saga participant update database and publish event as part of database transaction =&gt; Atomically.<br>
+To communicate reliably, the saga participant must use transactional messaging.<br>
+Saga participant must be able to map each event that it receives to its own data.<br>
+=&gt; When Order Service receives a event, it must be able to look up the corresponding Order.<br>
+=&gt; Solution: Publish event containing a correlation id, used to enable other participants to perform mapping.<br>
+=&gt; Ex. Order Id<br>
+BENEFITS AND DRAWBACKS OF CHOREOGRAPHY-BASED SAGAS<br>
+Benefit<br>
+Simplicity: Service publish its own events<br>
+Loose Coupling: Each service communicate through events, don't have direct knowledge of each other<br>
+Drawback<br>
+Difficult to understand: Unlike orchestration, no single place to define Saga. Difficult for a developer to understand how Sagas work.<br>
+Cyclic dependencies between Services<br>
+Risk of tight coupling<br>
+Because of these drawbacks, more complex Sagas use orchestration.<br>
+Orchestration-based sagas<br>
+orchestrator class whose sole responsibility is to tell the saga participants what to do<br>
+orchestrator communicates with the participants using command/ async reply-style interaction<br>
+it sends a command message to a participant telling it what operation to perform.<br>
+After the saga participant has performed the operation, it sends a reply message to the orchestrator<br>
+orchestrator then processes the message and determines which saga step to perform next<br>
+MODELING SAGA ORCHESTRATORS AS STATE MACHINES<br>
+A good way to model a saga orchestrator is as a state machine<br>
+BENEFITS AND DRAWBACKS OF ORCHESTRATION-BASED SAGAS<br>
+Simpler dependencies<br>
+Less coupling<br>
+Improves separation of concerns and simplifies the business logic<br>
+DRAWBACK<br>
+the risk of centralizing too much business logic in the orchestrator</p>
+{% endraw %}

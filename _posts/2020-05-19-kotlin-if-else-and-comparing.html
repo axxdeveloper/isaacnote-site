@@ -1,0 +1,83 @@
+---
+lang: en
+layout: post
+pair: /2020/05/19/kotlin-if-else-and-comparing-zh/
+title: Kotlin - if-else and comparing
+topic: Kotlin
+---
+{% raw %}
+<p>if-else</p>
+<pre><code>package examples
+fun main() {
+    var n = 0
+    if (n &gt; 0) {
+        println("&gt; 0")
+    } else if (n == 0) {
+        println("== 0")
+    } else {
+        println("&lt; 0")
+    }
+}</code></pre>
+<p>if in range</p>
+<pre><code>package examples
+fun main() {
+    var r = 100
+    if (r in 10..50) {
+        println("0-50")
+    } else if (r in 50..100) {
+        println("50-100") // print this
+    } else {
+        println("&gt; 100")
+    }
+}</code></pre>
+<p>Conditional Expression - With braces</p>
+<pre><code>package examples
+fun main() {
+    var success = true
+    var s = if (success) {
+        "Good"
+    } else {
+        "Bad"
+    }
+    println(s)
+}</code></pre>
+<p>Conditional Expression - No braces</p>
+<pre><code>package examples
+fun main() {
+    var success = true
+    var s = if(success) "Good" else "Bad"
+    println(s)
+}</code></pre>
+<p>Conditional Expression - No braces wrap line</p>
+<pre><code>package examples
+fun main() {
+    var r = 100
+    var s = if (r &lt; 60) "&lt; 60"
+            else if (r == 60) "60"
+            else "&gt; 60"
+    println(s)
+}</code></pre>
+<p>Conditional Expression - No braces with nested if-else</p>
+<pre><code>package examples
+fun main() {
+    var r = 100
+    val s = if (r &lt; 60)
+                if (r &lt; 30) "0 ~ 30"
+                else "30-60"
+            else if (r == 60) "60"
+            else "&gt; 60"
+    println(s)
+}</code></pre>
+<p>Compare</p>
+<pre><code>package examples
+fun main() {
+    var s1 = setOf("a")
+    var s2 = setOf("a")
+    // value is the same
+    println(s1 == s2) // true
+    println(s1 != s2) // false
+    // reference is different
+    println(s1 === s2) // false
+    println(s1 !== s2) // true
+}</code></pre>
+{% endraw %}

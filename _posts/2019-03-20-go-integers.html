@@ -1,0 +1,19 @@
+---
+lang: en
+layout: post
+title: Go - Integers
+topic: Go
+---
+{% raw %}
+<p>int8 int16 int32 int64<br>
+uint8 uint16 uint32 uint64<br>
+int uint : natural and most efficient size on a particular platform. Different compiler may choose different size. Don't use int when int32 is needed.<br>
+Type rune is a synonym for int32, indicate value is a unicode point<br>
+Type byte is a synonym for uint8<br>
+Type uintptr is an unsigned integer, width is not specified, used to hold a pointer value. For low level programming with C library.<br>
+The most significant bit of a signed integer indicates its sign.<br>
+Operator % applies only to integers<br>
+Results of -5%3 and -5%-3 are both -2<br>
+Result of 5.0/4.0 = 1.25<br>
+Result of 5/4 = 1, it's treated as integer</p>
+{% endraw %}

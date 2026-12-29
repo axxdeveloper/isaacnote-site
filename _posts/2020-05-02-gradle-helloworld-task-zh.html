@@ -1,0 +1,27 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/05/02/gradle-helloworld-task/
+title: Gradle Helloworld Task 入門
+topic: Gradle
+---
+{% raw %}
+<p>編輯 build.gradle</p>
+<pre><code>task helloworld {
+    println "Hello world"
+}</code></pre>
+<p>列出所有 task 並找到 helloworld</p>
+<pre><code>$gradle tasks --all
+...</code></pre>
+<p>Other tasks</p>
+<pre><code>-----------</code></pre>
+<p>helloworld<br>
+prepareKotlinBuildScriptModel<br>
+BUILD SUCCESSFUL in 1s</p>
+<pre><code>1 actionable task: 1 executed</code></pre>
+<p>執行 task</p>
+<pre><code>$ gradle helloworld
+&gt; Configure project :</code></pre>
+<p>Hello world<br>
+BUILD SUCCESSFUL in 931ms</p>
+{% endraw %}

@@ -1,0 +1,71 @@
+---
+lang: en
+layout: post
+pair: /2020/05/21/kotlin-nullable-zh/
+title: Kotlin - Nullable
+topic: Kotlin
+---
+{% raw %}
+<p>Nullable</p>
+<pre><code>"String?" in return type shows the function may return null
+API caller need use "?." to prevent NullPointerException
+package examples
+fun main() {
+    println(getString(true))         // null
+    println(getString(false))        // hello
+    println(getString(true)?.length) // null
+    println(getString(false)?.length) // 5
+}
+fun getString(isNull: Boolean): String? {
+    if (isNull) return null
+    return "hello"
+}</code></pre>
+<p>Post action if not null</p>
+<pre><code>package examples
+fun main() {
+    println(getInt(false)?.let {
+        println(it)
+        it + 100
+    })
+}
+fun getInt(isNull:Boolean): Int? {
+    if (isNull) return null
+    else return 5
+}</code></pre>
+<p>Double bang operation</p>
+<pre><code>"!!." will throw exception when return value was null
+package examples
+fun main() {
+    println(getInt(false)!!.let {
+        println(it)
+        it + 100
+    })
+    println(getInt(true)!!.let { // throw kotlin.KotlinNullPointerException due to !!.
+        println(it)
+        it + 100
+    })
+}
+fun getInt(isNull:Boolean): Int? {
+    if (isNull) return null
+    else return 5
+}</code></pre>
+<p>Default value if null</p>
+<pre><code>package examples
+fun main() {
+    println(getInt(true) ?: 100) // print 100
+}
+fun getInt(isNull:Boolean): Int? {
+    if (isNull) return null
+    else return 5
+}</code></pre>
+<p>Compute differently when null and not-null</p>
+<pre><code>package examples
+fun main() {
+    // print null and kotlin.Unit because println returns Unit
+    println(getInt(true) ?.and(100) ?: println("null"))
+}
+fun getInt(isNull:Boolean): Int? {
+    if (isNull) return null
+    else return 5
+}</code></pre>
+{% endraw %}

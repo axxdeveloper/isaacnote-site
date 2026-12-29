@@ -1,0 +1,48 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/05/22/kotlin-strings/
+title: Kotlin - 字串操作
+topic: Kotlin
+---
+{% raw %}
+<p>indexOf 與 substring<br>
+indexOf<br>
+substring<br>
+split</p>
+<pre><code>package examples
+fun main() {
+    println("abc".indexOf('c'))     // 2
+    println("abc".substring(1))  // bc
+    println("abcdefg".substring(1 until 5)) // bcde
+    println("abcdefg".substring(1 .. 5)) // bcdef
+    println("a,b,c,d,e".split(",")) // [a, b, c, d, e]
+    val (v1,v2,v3) = "a,b,c,d,e".split(",")
+    println("$v1, $v2, $v3") // a, b, c
+}</code></pre>
+<p>用正規表達式取代</p>
+<pre><code>package examples
+fun main() {
+    val replaceResult = "abc".replace(Regex("b"), transform = {
+        when(it.value) {
+            "b" -&gt; "B"
+            else -&gt; it.value
+        }
+    })
+    println(replaceResult) // aBc
+}</code></pre>
+<p>字串比較</p>
+<pre><code>package examples
+fun main() {
+    val s1 = "" + "a"
+    val s2 = "a"
+    println(s1 == s2) // true
+    println(s1 === s2) // true
+}</code></pre>
+<p>Unicode 與 forEach</p>
+<pre><code>package examples
+fun main() {
+    println("\u0045") // E
+    "abc".forEach { println(it) } // print a b c in separated lines
+}</code></pre>
+{% endraw %}

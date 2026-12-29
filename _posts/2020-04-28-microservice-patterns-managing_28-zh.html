@@ -1,0 +1,37 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2020/04/28/microservice-patterns-managing_28/
+title: Microservice Patterns - 用 Saga 管理交易 - 4.3 處理缺乏隔離性的問題
+topic: Architecture
+---
+{% raw %}
+<p>Microservices Patterns · Chris Richardson<br>
+ACID 交易的隔離性確保同時執行多個交易的結果，跟以某種串行順序執行它們的結果相同<br>
+隔離性讓撰寫同時執行的商業邏輯變得容易許多<br>
+使用 saga 的挑戰在於它們缺乏 ACID 交易的隔離性。<br>
+問題<br>
+其他 saga 可以在 saga 執行時變更它存取的資料<br>
+其他 saga 可以在 saga 完成更新前讀取它的資料，因此可能讀到不一致的資料<br>
+saga 是 ACD 的：<br>
+原子性 — saga 的實作確保所有交易都被執行，或所有變更都被復原。<br>
+一致性 — 服務內部的參照完整性由本地資料庫處理。跨服務的參照完整性由服務自行處理。<br>
+持久性 — 由本地資料庫處理。<br>
+處理缺乏隔離性的策略：反制措施<br>
+異常狀況概觀<br>
+遺失更新：更新一筆資料後，另一個 Saga 馬上覆寫同一筆資料<br>
+髒讀：讀取一筆資料時，另一個 Saga 正在更新該資料但尚未完成<br>
+模糊/不可重複讀取：Saga 的不同步驟讀取同一筆資料得到不同結果，因為其他 saga 做了更新<br>
+處理缺乏隔離性的反制措施<br>
+Semantic lock：應用層級的鎖<br>
+Commutative updates：設計可以任意順序執行的更新操作<br>
+Pessimistic view：重新排列 saga 步驟以最小化因髒讀造成的商業風險<br>
+Reread value：覆寫資料前重新讀取以驗證資料沒有被變更<br>
+Version file：記錄對記錄的更新，以便能重新排序。例如記錄到達的操作，然後以正確的順序執行<br>
+By value：用請求的商業風險來動態選擇並行機制。例如轉帳用分散式交易。簡單的狀態更新用 Saga。<br>
+SAGA 的結構<br>
+一個 saga 由三種類型的交易組成（一個完整的流程可能包含每種交易）：<br>
+可補償交易：有可能被回滾。例如刪除一個已建立的 Order<br>
+關鍵交易：saga 中的決定性時刻。例如在繼續前進行驗證，驗證後決定要繼續還是停止。<br>
+可重試交易：在關鍵交易之後，保證會成功。例如失敗時可以重試。</p>
+{% endraw %}

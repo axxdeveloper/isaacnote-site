@@ -1,0 +1,38 @@
+---
+lang: en
+layout: post
+title: Handle InterruptedException
+topic: Java
+---
+{% raw %}
+<p>How to handle InterruptedException<br>
+Throw it directly</p>
+<pre><code>If you can't throw it, call Thread.currentThread().interrupt()</code></pre>
+<p>Check Thread.currentThread().isInterrupted() every while loop if you catch an InterruptedException within the loop block<br>
+Example:<br>
+This example shows how to handle InterruptedException, you can change code to check what will happen in other cases.</p>
+<pre><code>public class TestMain {
+ public static void main(String[] params) {
+  ThreadPoolExecutor e = (ThreadPoolExecutor) Executors.newCachedThreadPool();
+  MyRunnable r = new MyRunnable();
+  e.execute(r);
+  System.out.println("shutdown");
+  e.shutdownNow();
+  System.out.println("shutdown done");
+ }
+ private static class MyRunnable implements Runnable {
+  @Override
+  public void run() {
+   while (!Thread.currentThread().isInterrupted()) {
+    try {
+     System.out.println("sleep");
+     TimeUnit.HOURS.sleep(1);
+    } catch (InterruptedException e) {
+     e.printStackTrace();
+     Thread.currentThread().interrupt();
+    }
+   }
+  }
+ }
+}</code></pre>
+{% endraw %}

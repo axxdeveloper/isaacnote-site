@@ -1,0 +1,29 @@
+---
+lang: zh-Hant
+layout: post
+title: tuple 就是不可變的 list
+topic: Python
+---
+{% raw %}
+<p>tuple 就是不可變的 list.</p>
+<pre><code>&gt;&gt;&gt; list = ['c',[1,2,3]]
+&gt;&gt;&gt; tuple = ('c',(1,2,3))
+&gt;&gt;&gt; list[0]
+'c'
+&gt;&gt;&gt; list[1]
+[1, 2, 3]
+&gt;&gt;&gt; tuple[0]
+'c'
+&gt;&gt;&gt; tuple[1]
+(1, 2, 3)
+&gt;&gt;&gt; list[0] = 'q'
+&gt;&gt;&gt; list[0]
+'q'
+&gt;&gt;&gt; list[1]
+[1, 2, 3]
+&gt;&gt;&gt; tuple[0] = 'q'</code></pre>
+<p>Traceback (most recent call last):</p>
+<pre><code>  File "", line 1, in
+    tuple[0] = 'q'
+TypeError: 'tuple' object does not support item assignment</code></pre>
+{% endraw %}

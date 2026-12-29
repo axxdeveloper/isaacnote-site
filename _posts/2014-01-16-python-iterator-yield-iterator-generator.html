@@ -1,0 +1,116 @@
+---
+lang: zh-Hant
+layout: post
+title: python 的 iterator 與 (神奇的) yield (iterator generator)
+topic: Python
+---
+{% raw %}
+<p>Iterator<br>
+這段程式<br>
+for i in range(5):</p>
+<pre><code>    print(i)</code></pre>
+<p>執行結果為</p>
+<pre><code>0
+1
+2
+3
+4</code></pre>
+<p>可以執行的原因是 range 回傳了一個可以 iterate 的物件,<br>
+讓 python 可以呼叫 "next" 取得下一個值.<br>
+如果想要自己實作一個能用 for iterate 的物件時,<br>
+只需要實作 __iter__ 與 __next__ 這兩個 function,<br>
+for 迴圈執行時 python 會自動執行這兩個 function.<br>
+我們只要在 __next__ 呼叫時維持好物件的狀態即可.<br>
+通知 for 迴圈停止的方式是丟出一個 StopIteration 的 error</p>
+<pre><code>class NumberIterator:
+    def __init__(self, max):
+        self.max = max
+        self.current = 0
+    def __iter__(self):
+        print('iter is called. max=',self.max)
+        return self
+    def __next__(self):
+        print('next is called, current=', self.current, ', max=', self.max)
+        if ( self.current == self.max ):
+            raise StopIteration
+        self.current += 1
+        return self.current
+it = NumberIterator(5)
+# "for" statement will call iter() of NumberIterator
+# so 'iter is called. max=' will be printed</code></pre>
+<p>for i in it:</p>
+<pre><code>    print(i) #print 1 ~ 5
+# there is no "for" statement, so 'iter is called. max=' won't be printed
+it = NumberIterator(4)</code></pre>
+<p>print(next(it))<br>
+print(next(it))<br>
+print(next(it))<br>
+print(next(it))</p>
+<pre><code>print(next(it)) #StopIteration</code></pre>
+<p>執行結果</p>
+<pre><code>d:\workspace_python&gt;python test.py
+iter is called. max= 5
+next is called, current= 0 , max= 5
+1
+next is called, current= 1 , max= 5
+2
+next is called, current= 2 , max= 5
+3
+next is called, current= 3 , max= 5
+4
+next is called, current= 4 , max= 5
+5
+next is called, current= 5 , max= 5
+next is called, current= 0 , max= 4
+1
+next is called, current= 1 , max= 4
+2
+next is called, current= 2 , max= 4
+3
+next is called, current= 3 , max= 4
+4
+next is called, current= 4 , max= 4</code></pre>
+<p>Traceback (most recent call last):</p>
+<pre><code>  File "test.py", line 27, in
+    print(next(it)) #StopIteration
+  File "test.py", line 11, in __next__
+    raise StopIteration</code></pre>
+<p>StopIteration<br>
+yield (iterator generator)<br>
+神奇的 yield, 這個 statement 是出現在 function 裡面,<br>
+讓程式先回傳, 但 function 內的狀態保持不變,<br>
+等下次程式的 __next__ 被呼叫時, 程式會從 yield 之後的碼繼續執行.</p>
+<pre><code>def test_yield():
+    i = 0
+    print('before the first yield',i)
+    yield i
+    print('after the first yield',i)
+    i += 1
+    print('before the second yield',i)
+    yield i
+    print('after the second yield',i)
+    i += 1
+    for i in range(3):
+        print('before yield in for stmt')
+        yield i**2
+        print('after yield in for stmt')</code></pre>
+<p>for i in test_yield():</p>
+<pre><code>    print(i)</code></pre>
+<p>執行結果</p>
+<pre><code>d:\workspace_python&gt;python test.py</code></pre>
+<p>before the first yield 0</p>
+<pre><code>0</code></pre>
+<p>after the first yield 0<br>
+before the second yield 1</p>
+<pre><code>1</code></pre>
+<p>after the second yield 1<br>
+before yield in for stmt</p>
+<pre><code>0</code></pre>
+<p>after yield in for stmt<br>
+before yield in for stmt</p>
+<pre><code>1</code></pre>
+<p>after yield in for stmt<br>
+before yield in for stmt</p>
+<pre><code>4</code></pre>
+<p>after yield in for stmt</p>
+{% endraw %}

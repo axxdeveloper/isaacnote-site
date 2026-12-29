@@ -1,0 +1,60 @@
+---
+lang: zh-Hant
+layout: post
+pair: /2021/01/13/kafka-consumer-specify-offset/
+title: Kafka Consumer 指定 offset
+topic: Kafka
+---
+{% raw %}
+<p>1. Producer 發送訊息</p>
+<pre><code>private static void sendMessages(Properties kafkaProps, String topic) {
+    for (int i = 0; i &lt; MSG_COUNT; i++) {
+        try (KafkaProducer&lt;String, String&gt; producer = new KafkaProducer&lt;&gt;(kafkaProps)) {
+            ProducerRecord&lt;String, String&gt; record = new ProducerRecord&lt;&gt;(topic, "mykey", "myval" + i);
+            System.out.println("offset:" + producer.send(record).get(10, TimeUnit.SECONDS).offset());
+        } catch (Throwable ex) {
+            ex.printStackTrace();
+        }
+    }
+}</code></pre>
+<p>2. 訂閱 topic</p>
+<pre><code>try (KafkaConsumer&lt;String, String&gt; consumer = new KafkaConsumer&lt;&gt;(kafkaConsumerProps("localhost:9092"))) {
+            consumer.subscribe(Arrays.asList(TOPIC));</code></pre>
+<p>3. 消費訊息</p>
+<pre><code>private static int consumeAllMessages(KafkaConsumer&lt;String, String&gt; consumer) {
+        int total = 0;
+        while (true) {
+            ConsumerRecords&lt;String, String&gt; records = consumer.poll(Duration.ofSeconds(5));
+            if (records.count() &gt; 0) {
+                total += records.count();
+                System.out.println("receive:" + records.count() + " messages.");
+            } else {
+                System.out.println("receive no message");
+                break;
+            }
+        }
+        return total;
+    }</code></pre>
+<p>4. 重設 offset</p>
+<pre><code>private static void resetOffset(KafkaConsumer&lt;String, String&gt; consumer) {
+        consumer.partitionsFor(TOPIC).forEach(p -&gt; {
+            System.out.println("Seek offset 0 in partition " + p.partition());
+            consumer.seek(new TopicPartition(TOPIC, p.partition()), 0);
+        });
+    }</code></pre>
+<p>5. 消費所有訊息</p>
+<pre><code>private static int consumeAllMessages(KafkaConsumer&lt;String, String&gt; consumer) {
+        int total = 0;
+        while (true) {
+            ConsumerRecords&lt;String, String&gt; records = consumer.poll(Duration.ofSeconds(5));
+            if (records.count() &gt; 0) {
+                total += records.count();
+                System.out.println("receive:" + records.count() + " messages.");
+            } else {
+                System.out.println("receive no message");
+                break;
+            }
+        }
+        return total;
+    }</code></pre>
+{% endraw %}

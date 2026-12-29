@@ -1,0 +1,104 @@
+---
+lang: en
+layout: post
+pair: /2020/05/20/kotlin-functions-basic-zh/
+title: Kotlin - Functions Basic
+topic: Kotlin
+---
+{% raw %}
+<p>Function parameter is read-only<br>
+Ex. Private function (Default is public)</p>
+<pre><code>package examples
+fun main() {
+    val i = 100
+    printS(i)
+    println(publicPrint(i))
+}
+fun publicPrint(i: Int):String {
+    return when(i) {
+        in 0..100 -&gt; "0-100"
+        else -&gt; "else"
+    }
+}
+private fun printS(i: Int) {
+    return when(i) {
+        in 0..100 -&gt; println("0-100")
+        else -&gt; println("else")
+    }
+}</code></pre>
+<p>Default parameter value</p>
+<pre><code>package examples
+fun main() {
+    printNumber(50) // print 50
+    printNumber() // print 100
+}
+fun printNumber(n: Int = 100) {
+    println(n)
+}</code></pre>
+<p>One line function</p>
+<pre><code>package examples
+fun main() {
+    printNumber(50) // print 50
+    printNumber() // print 100
+}
+fun printNumber(n: Int = 100) = println(n)</code></pre>
+<p>Named argument</p>
+<pre><code>package examples
+fun main() {
+    printABC(1,2,3) // print 1,2,3
+    printABC(c=1, a=2, b=3)  // print 2,3,1
+}
+fun printABC(a:Int,b:Int,c:Int) {
+    println("a=$a, b=$b, c=$c")
+}</code></pre>
+<p>Unit type and Nothing type<br>
+Unit type is same as void in Java<br>
+Nothing type is same as throwing UnSupportedException in Java</p>
+<pre><code>package examples
+fun main() {
+    val u1 : Unit = printABC(1,2,3) // print 1,2,3
+    val u2 : Unit = printABC(c=1, a=2, b=3)  // print 2,3,1
+    println(u1) // Print kotlin.Unit
+    println(u2) // Print kotlin.Unit
+    notImplemented()
+    println("No reachable") // won't be printed
+}
+fun notImplemented(): Nothing = throw NotImplementedError()
+fun printABC(a:Int,b:Int,c:Int) {
+    println("a=$a, b=$b, c=$c")
+}</code></pre>
+<p>Output</p>
+<pre><code>a=1, b=2, c=3
+a=2, b=3, c=1</code></pre>
+<p>kotlin.Unit<br>
+kotlin.Unit</p>
+<pre><code>Exception in thread "main" kotlin.NotImplementedError: An operation is not implemented.
+    at examples.HelloKt.notImplemented(Hello.kt:11)
+    at examples.HelloKt.main(Hello.kt:8)
+    at examples.HelloKt.main(Hello.kt)</code></pre>
+<p>Process finished with exit code 1<br>
+Backticks function name</p>
+<pre><code>It's for Java and Kotlin reserved words conflict solution
+It's useful when writing unit test code
+package examples
+fun main() {
+    `this is a book test`()
+}
+fun `this is a book test`() {
+    println("assert this is a book")
+}</code></pre>
+<p>File-level variable<br>
+examples/MyNumber.kt</p>
+<pre><code>package examples
+const val MAX = 10000</code></pre>
+<p>examples/Hello.ky</p>
+<pre><code>package examples
+// const val MAX = 30 // can't declare MAX twice under the same package
+fun main() {
+    println(MAX) // don't need specify
+}</code></pre>
+<p>example2/MyNumber2.kt</p>
+<pre><code>package example2
+const val MAX = 4000 // can use same name as examples/MyNumber.kt
+const val MAX2 = examples.MAX // can reference another packages constant</code></pre>
+{% endraw %}

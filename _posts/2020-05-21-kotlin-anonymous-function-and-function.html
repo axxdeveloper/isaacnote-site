@@ -1,0 +1,130 @@
+---
+lang: en
+layout: post
+pair: /2020/05/21/kotlin-anonymous-function-and-function-zh/
+title: Kotlin - Anonymous Function and function type
+topic: Kotlin
+---
+{% raw %}
+<p>Anonymous function</p>
+<pre><code>package examples
+fun main() {
+    var f = {
+        println("hello")
+    }() // print hello
+}</code></pre>
+<p>Function type</p>
+<pre><code>package examples
+fun main() {
+    {
+        println("construstor ")
+    }()
+    var f = {
+        println("hello f1")
+    }
+    val f2: () -&gt; Unit = {
+        println("hello f2")
+    }
+    f()
+    f2()
+}</code></pre>
+<p>Implicit Return<br>
+Anonymous function support return last line of value</p>
+<pre><code>package examples
+fun main() {
+    var f = { //
+        "implicit return"
+        "ABC" // Print ABC
+    }
+    println(f())
+}</code></pre>
+<p>Anonymous Function argument</p>
+<pre><code>package examples
+fun main() {
+            // arg types                return type   arg names
+    val f : (String, String, String) -&gt; Int =         {a, b, c -&gt;
+        a.length + b.length + c.length
+    }
+    println(f("aa", "fff", "ee"))
+}</code></pre>
+<p>Default argument name: it</p>
+<pre><code>"it" is the default argument name when there is only one parameter in anonymous function
+package examples
+fun main() {
+    val f : (String) -&gt; Int = {
+        it.length
+    }
+    println(f("Gss"))
+}</code></pre>
+<p>Return type inference<br>
+No need to specify return type</p>
+<pre><code>package examples
+fun main() {
+    val f = {
+        "hello"
+    }
+    println(f())
+}</code></pre>
+<p>Need provide arg name when no return type specified</p>
+<pre><code>package examples
+fun main() {
+    val f = { name:String -&gt;
+        "hello $name"
+    }
+    println(f("FF"))
+}</code></pre>
+<p>Function as argument</p>
+<pre><code>package examples
+fun main() {
+    println(count("hello", {it == 'l'}))
+}
+fun count(s:String, exclude:(Char) -&gt; Boolean): Int {
+    var result = 0
+    for (c in s) if (!exclude(c)) result++
+    return result
+}</code></pre>
+<p>Lambda argument should be moved out of parentheses (Intellij suggestion)</p>
+<pre><code>(When function is the latest argument)
+package examples
+fun main() {
+    println(count("hello") {it == 'l'})
+}
+fun count(s:String, exclude:(Char) -&gt; Boolean): Int {
+    var result = 0
+    for (c in s) if (!exclude(c)) result++
+    return result
+}</code></pre>
+<p>Function Inlining<br>
+Inlining removes the need for the JVM to use an object instance and to perform variable memory allocations for the lambda.</p>
+<pre><code>package examples
+fun main() {
+    println(count("hello") {it == 'l'})
+}
+inline fun count(s:String, exclude:(Char) -&gt; Boolean): Int {
+    var result = 0
+    for (c in s) if (!exclude(c)) result++
+    return result
+}</code></pre>
+<p>Function Reference</p>
+<pre><code>Use "::" to reference a function
+package examples
+fun main() {
+    run(::printHello)
+}
+fun run(f: () -&gt; Unit) {
+    f()
+}
+fun printHello() {
+    println("hello")
+}</code></pre>
+<p>Return Function Type</p>
+<pre><code>package examples
+fun main() {
+    create()("john")
+}
+fun create(): (String) -&gt; Unit {
+    return {
+        println("hello $it")
+    }
+}</code></pre>
+{% endraw %}

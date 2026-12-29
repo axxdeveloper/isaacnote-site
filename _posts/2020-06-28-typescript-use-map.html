@@ -1,0 +1,45 @@
+---
+lang: en
+layout: post
+pair: /2020/06/28/typescript-use-map-zh/
+title: typescript - use map
+topic: TypeScript
+---
+{% raw %}
+<p>Declare class with map</p>
+<pre><code>export class TestMap {
+    private map: Map&lt;string, string&gt; = new Map();
+    put(key:string, val:string): void {
+        if (key) {
+            this.map.set(key, val);
+        }
+    }
+    get(key:string): string | undefined {
+        if (key) {
+            return this.map.get(key)
+        }
+    }
+    count(): number {
+        return this.map.size;
+    }
+    clearByKeyPrefix(prefix: string) {
+        this.map.forEach((v: string, k:string, m:Map&lt;string,string&gt;) =&gt; {
+            if (k.startsWith(prefix)) {
+                m.delete(k);
+            }
+        })
+    }
+}</code></pre>
+<p>Put and get then print</p>
+<pre><code>const testMap = new TestMap();
+testMap.put("ka", "vka");
+testMap.put("kb", "vka");
+testMap.put("kc", "vka");
+testMap.put("kd", "vka");
+testMap.put("ke", "vka");
+testMap.put("aa", "vaa");
+console.log(testMap);
+console.log(testMap.count()); // 6
+testMap.clearByKeyPrefix("k");
+console.log(testMap.get("aa")); // print vaa</code></pre>
+{% endraw %}
